@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-04",
+  "fixture": "tests/fixtures/vulnerable-demo-app",
+  "pass_rule": "tests/expected/demo-app.json, written before the first run and not changed since",
+  "model": "claude-fable-5-2, one fresh subagent per run, no shared context",
+  "isolation": "Each subagent got a copy of the fixture in an empty folder. None could see tests/expected/. Each subagent also got a copy of src/post-quantum-security/: run 1 at commit 1c3e087; run 2 at commit aa600cb, with the fixes that followed run 1 and the private real-project run; run 3 at commit 39bfc84, with the fixes that followed two outside reviews (the scanner gives no line text and opens no secret file).",
+  "runs": [
+    {
+      "name": "run 1",
+      "report": "tests/runs/2026-12-04/run-1.md",
+      "score": "tests/runs/2026-12-04/run-1-score.json",
+      "graded_with": "python3 tests/grade_report.py REPORT.md",
+      "result": "PASS: 10 of 10 found, 10 in the right tier, 10 with a plan step, 0 invented, 0 unexpected, no forbidden term",
+      "tokens": 206708,
+      "seconds": 568,
+      "tool_calls": 36,
+      "prompt": "You are testing a Claude Code skill by following it exactly as a user of the skill would. The skill: <skill folder>/SKILL.md (read it first, then read the reference files it tells you to read, at the steps where it says so; run its scanner as step 2 says). The repository to audit: <copy of the fixture> (the whole folder is in scope). Write the report, in exactly the format of the skill's references/report-format.md, to: <path outside the fixture>. Hard limits: read files only inside those two folders; the audit is read-only; cite file paths relative to the audited folder; web lookups of library or vendor documentation are allowed as the skill's rule 9 asks, otherwise write \"not verified\"."
+    },
+    {
+      "name": "run 2",
+      "report": "tests/runs/2026-12-04/run-2.md",
+      "score": "tests/runs/2026-12-04/run-2-score.json",
+      "graded_with": "python3 tests/grade_report.py REPORT.md",
+      "result": "PASS: 10 of 10 found, 10 in the right tier, 10 with a plan step, 0 invented, 0 unexpected, no forbidden term",
+      "tokens": 197928,
+      "seconds": 549,
+      "tool_calls": 26,
+      "prompt": "You are testing a Claude Code skill by following it exactly as a user of the skill would. The skill: <skill folder>/SKILL.md (read it first, then read the reference files it tells you to read, at the steps where it says so; run its scanner as step 2 says). The repository to audit: <copy of the fixture> (the whole folder is in scope). Write the report, in exactly the format of the skill's references/report-format.md, to: <path outside the fixture>. Hard limits: read files only inside those two folders; the audit is read-only; cite file paths relative to the audited folder; web lookups of library or vendor documentation are allowed as the skill's rule 9 asks, otherwise write \"not verified\". If a tool refuses to write the report file, return the complete report as text between two marker lines.",
+      "note": "The subagent could not write the file itself and returned the report as text; it was saved unchanged."
+    },
+    {
+      "name": "run 3 (the published sample, docs/examples/demo-app-report.md)",
+      "report": "tests/runs/2026-12-04/run-3.md",
+      "score": "tests/runs/2026-12-04/run-3-score.json",
+      "graded_with": "python3 tests/grade_report.py REPORT.md",
+      "result": "PASS: 10 of 10 found, 10 in the right tier, 10 with a plan step, 0 invented, 0 unexpected, no forbidden term",
+      "tokens": 221384,
+      "seconds": 582,
+      "tool_calls": 32,
+      "prompt": "You are testing a Claude Code skill by following it exactly as a user of the skill would. The skill: <skill folder>/SKILL.md (read it first, then read the reference files it tells you to read, at the steps where it says so; run its scanner as step 2 says). The repository to audit: <copy of the fixture> (the whole folder is in scope). Write the report, in exactly the format of the skill's references/report-format.md, to: <path outside the fixture>. Hard limits: read files only inside those two folders; the audit is read-only; cite file paths relative to the audited folder; web lookups of library or vendor documentation are allowed as the skill's rule 9 asks, otherwise write \"not verified\". If a tool refuses to write the report file, return the complete report as text between two marker lines.",
+      "note": "The subagent could not write the file itself and returned the report as text; it was saved unchanged."
+    }
+  ],
+  "grading": "All scores in this folder come from the grader at commit 39bfc84 or later, which is stricter than the grader that first scored runs 1 and 2 (a reused ID, a plan of bare IDs and a line range over a correct use now fail). Runs 1 and 2 were graded again and still pass.",
+  "same_in_all_runs": "12 findings: 3 in tier 0, 3 in tier 1, 5 in tier 2, 1 in tier 3, and 5 rows in tier 4. Each of the 10 planted problems is in the same tier in all three runs."
+}

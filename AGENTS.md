@@ -1,17 +1,34 @@
-# repo-name
+# Post-Quantum Security
 
-One sentence: what this repository is.
+A public Claude Code skill, `post-quantum-security`: a read-only audit of a repository for
+quantum-vulnerable cryptography, with urgency tiers, a size check and a remediation plan.
 
 ## Commands
 
-- Install: `command`
-- Run: `command`
-- Test: `command`
-- Sanity check: `a fast command that proves the repository works`
+- Sanity check: `bash .github/scripts/check-standard.sh`
+- All tests: `python3 tests/run_all.py` (no network, no model, a few seconds)
+- Scanner by hand: `python3 src/post-quantum-security/scripts/scan.py tests/fixtures/vulnerable-demo-app`
+- Grade a report of the demo app: `python3 tests/grade_report.py REPORT.md`
+- Originality check, owner's machine only: set `PQ_PRIVATE_SOURCE` to the private source notes, then run the tests.
 
 ## Project conventions
 
-Rules that apply only to this repository. Delete this section if there are none.
+- **Layout.** The skill is `src/post-quantum-security/` (`SKILL.md` at its root). Only that folder is
+  installed as the skill. The demo app is a test fixture in `tests/fixtures/vulnerable-demo-app/`;
+  its answer key is `tests/expected/demo-app.json` and must stay outside the fixture folder.
+- **Every fact has a source.** A number, date or algorithm claim goes into the skill only with a
+  primary source in `references/standards-and-sources.md`, read on the date that file states.
+  What was not opened is marked "not verified" or left out.
+- **No promise of safety.** Never describe anything as "quantum-safe" or "quantum-proof". The
+  skill forbids both terms in its reports, and `tests/run_all.py` checks the repository's wording.
+- **Own words.** The skill is written from primary sources. No text, layout or image from any
+  third-party prompt goes into this repository, and no third-party author is named.
+- **Nothing private.** Reports of real projects stay in the gitignored `outputs/`. Public examples
+  come from the demo app only.
+- **The demo app is deliberately weak.** Do not "fix" the fixture, and do not add comments that
+  give its planted problems away: a test run must find them unaided.
+- **Who writes text.** README.md: the readme-generator skill, then simple-english. Any other text
+  written to be read (the explainer) is written by GPT from a brief. Skill files are not copy.
 
 <!-- buildexlabs-standard:start (copy of src/agents-block.md in BuildexLabsAI/.github; edit it there, not here) -->
 ## BuildexLabsAI repository standard

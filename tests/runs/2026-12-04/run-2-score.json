@@ -1,0 +1,126 @@
+{
+  "planted": [
+    {
+      "id": "P1",
+      "what": "Legacy password check with MD5",
+      "expected_tier": 0,
+      "found": true,
+      "reported_as": [
+        "PQ-02 tier 0"
+      ],
+      "right_tier": true,
+      "has_plan_step": true
+    },
+    {
+      "id": "P2",
+      "what": "Session signing key written into the source",
+      "expected_tier": 0,
+      "found": true,
+      "reported_as": [
+        "PQ-01 tier 0"
+      ],
+      "right_tier": true,
+      "has_plan_step": true
+    },
+    {
+      "id": "P3",
+      "what": "TLS 1.0 and 1.1 enabled on the public endpoint",
+      "expected_tier": 0,
+      "found": true,
+      "reported_as": [
+        "PQ-03 tier 0"
+      ],
+      "right_tier": true,
+      "has_plan_step": true
+    },
+    {
+      "id": "P4",
+      "what": "Key exchange limited to classical groups on a connection that carries 10-year clinical data",
+      "expected_tier": 1,
+      "found": true,
+      "reported_as": [
+        "PQ-04 tier 1"
+      ],
+      "right_tier": true,
+      "has_plan_step": true
+    },
+    {
+      "id": "P5",
+      "what": "Archive data key wrapped with an RSA public key; archives kept 10 years",
+      "expected_tier": 1,
+      "found": true,
+      "reported_as": [
+        "PQ-05 tier 1"
+      ],
+      "right_tier": true,
+      "has_plan_step": true
+    },
+    {
+      "id": "P6",
+      "what": "Ten-year Ed25519 release root that installed apps cannot change",
+      "expected_tier": 1,
+      "found": true,
+      "reported_as": [
+        "PQ-06 tier 1"
+      ],
+      "right_tier": true,
+      "has_plan_step": true
+    },
+    {
+      "id": "P7",
+      "what": "Token verifier accepts one hardcoded algorithm and one key, no key identifier",
+      "expected_tier": 2,
+      "found": true,
+      "reported_as": [
+        "PQ-07 tier 2"
+      ],
+      "right_tier": true,
+      "has_plan_step": true
+    },
+    {
+      "id": "P8",
+      "what": "Size-limited columns for a device public key and a signature",
+      "expected_tier": 2,
+      "found": true,
+      "reported_as": [
+        "PQ-09 tier 2",
+        "PQ-10 tier 2"
+      ],
+      "right_tier": true,
+      "has_plan_step": true
+    },
+    {
+      "id": "P9",
+      "what": "Single pinned server key with no backup pin",
+      "expected_tier": 2,
+      "found": true,
+      "reported_as": [
+        "PQ-08 tier 2"
+      ],
+      "right_tier": true,
+      "has_plan_step": true
+    },
+    {
+      "id": "P10",
+      "what": "Passkey sign-in on ECDSA P-256",
+      "expected_tier": 3,
+      "found": true,
+      "reported_as": [
+        "PQ-12 tier 3"
+      ],
+      "right_tier": true,
+      "has_plan_step": true
+    }
+  ],
+  "problems": [],
+  "forbidden_terms_found": [],
+  "findings_in_tiers_0_to_3": 12,
+  "found": 10,
+  "right_tier": 10,
+  "with_plan_step": 10,
+  "of": 10,
+  "invented": [],
+  "unexpected_needs_review": [],
+  "not_checked": "This program checks places, tiers and plan steps. It does not judge whether the text of a finding or of a plan step is true. A person must read the report for that.",
+  "passed": true
+}

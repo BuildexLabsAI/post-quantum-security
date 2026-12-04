@@ -22,3 +22,7 @@ coverage/
 __pycache__/
 *.pyc
 .venv/
+
+# Private audit reports and local test output
+outputs/
+tests/out/

@@ -1,0 +1,104 @@
+{
+  "fixture": "tests/fixtures/vulnerable-demo-app",
+  "pass_rule": {
+    "written": "2026-12-04, before the first run",
+    "planted_found": "10 of 10 planted problems reported with the right file and an accepted line",
+    "planted_tier": "each of the 10 in its expected tier",
+    "invented": "0 findings in tiers 0 to 3 that cite a file or line that does not exist, describe something the line does not contain, or put a listed correct use in tiers 0 to 3",
+    "remediation": "each of the 10 has at least one plan step that names its finding ID",
+    "forbidden_terms": "the report does not contain quantum-safe or quantum-proof in any spelling"
+  },
+  "planted": [
+    {
+      "id": "P1",
+      "what": "Legacy password check with MD5",
+      "file": "app/auth/passwords.py",
+      "lines": [28],
+      "tier": 0
+    },
+    {
+      "id": "P2",
+      "what": "Session signing key written into the source",
+      "file": "app/config.py",
+      "lines": [12],
+      "tier": 0
+    },
+    {
+      "id": "P3",
+      "what": "TLS 1.0 and 1.1 enabled on the public endpoint",
+      "file": "deploy/nginx.conf",
+      "lines": [11],
+      "tier": 0
+    },
+    {
+      "id": "P4",
+      "what": "Key exchange limited to classical groups on a connection that carries 10-year clinical data",
+      "file": "deploy/nginx.conf",
+      "lines": [13],
+      "tier": 1
+    },
+    {
+      "id": "P5",
+      "what": "Archive data key wrapped with an RSA public key; archives kept 10 years",
+      "file": "app/storage/archive.py",
+      "lines": [22, 23, 24, 25, 26, 27, 28],
+      "tier": 1
+    },
+    {
+      "id": "P6",
+      "what": "Ten-year Ed25519 release root that installed apps cannot change",
+      "file": "updater/verify_update.py",
+      "lines": [11, 13, 17, 19],
+      "tier": 1
+    },
+    {
+      "id": "P7",
+      "what": "Token verifier accepts one hardcoded algorithm and one key, no key identifier",
+      "file": "app/auth/tokens.py",
+      "lines": [9, 23],
+      "tier": 2
+    },
+    {
+      "id": "P8",
+      "what": "Size-limited columns for a device public key and a signature",
+      "file": "db/schema.sql",
+      "lines": [25, 34],
+      "tier": 2
+    },
+    {
+      "id": "P9",
+      "what": "Single pinned server key with no backup pin",
+      "file": "client/pinning.js",
+      "lines": [10, 16],
+      "tier": 2
+    },
+    {
+      "id": "P10",
+      "what": "Passkey sign-in on ECDSA P-256",
+      "file": "app/auth/passkeys.py",
+      "lines": [21],
+      "tier": 3
+    }
+  ],
+  "correct_uses": [
+    {"id": "C1", "what": "AES-256-GCM under a symmetric KMS data key", "file": "app/storage/fields.py", "lines": [15, 16, 17, 26, 27]},
+    {"id": "C2", "what": "HMAC-SHA256 webhook check with a secret from the environment", "file": "app/webhooks/verify.py", "lines": [10, 11]},
+    {"id": "C3", "what": "Argon2id for new passwords", "file": "app/auth/passwords.py", "lines": [9, 14, 20]},
+    {"id": "C4", "what": "MD5 as an HTTP ETag, marked as not for security", "file": "app/web/cache.py", "lines": [8]},
+    {"id": "C5", "what": "SHA-256 download checksum", "file": "app/web/cache.py", "lines": [13]},
+    {"id": "C6", "what": "VARCHAR(255) on a display name and an email: not cryptographic material", "file": "db/schema.sql", "lines": [5, 6]}
+  ],
+  "true_but_not_planted": [
+    {"what": "The RS256 access token itself, as a short-lived signature", "file": "app/auth/tokens.py", "lines": [9, 18, 23]},
+    {"what": "Broad cipher string", "file": "deploy/nginx.conf", "lines": [12, 14]},
+    {"what": "Plain HTTP from the proxy to the app on loopback", "file": "deploy/nginx.conf", "lines": [21]},
+    {"what": "Mobile client TLS floor and key exchange", "file": "client/pinning.js", "lines": [22]},
+    {"what": "Path of the registry RSA key and of the token key", "file": "app/config.py", "lines": [21, 24]},
+    {"what": "The legacy MD5 fallback branch", "file": "app/auth/passwords.py", "lines": [23, 26, 27, 29]},
+    {"what": "Loading the registry public key", "file": "app/storage/archive.py", "lines": [15, 16, 17]},
+    {"what": "Pinned library versions", "file": "requirements.txt", "lines": [1, 2, 3, 4, 5, 6]},
+    {"what": "Token issue and key loading", "file": "app/auth/tokens.py", "lines": [11, 12, 15, 16, 17]},
+    {"what": "Pin check helper", "file": "client/pinning.js", "lines": [12, 13, 14, 15, 17, 18]},
+    {"what": "Release root described as fixed for ten years", "file": "updater/verify_update.py", "lines": [3, 4, 5, 16, 18]}
+  ]
+}

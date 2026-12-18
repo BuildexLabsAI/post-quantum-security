@@ -3,6 +3,7 @@
 Choices that neither the code nor the git log shows, newest first. One line each:
 `YYYY-MM-DD: the decision, and why.`
 
+2026-12-18: The demo app has its own osv-scanner.toml that skips its PyPI packages: nothing installs them, and the sample report and the saved runs describe these exact versions, so an upgrade would change the test. osv-scanner reads its settings only from the lockfile's own folder, so the file has to sit inside the fixture.
 2026-12-05: The repository, the product and the skill share one name, post-quantum-security: the owner wanted one name and one repository to share and to update, so nothing can be mixed up.
 2026-12-04: The published sample report is run 3, made with the final skill after the fixes from the first runs, one private real-project audit and two outside reviews; runs 1 and 2 stay in tests/runs/ as the record of the earlier attempts.
 2026-12-04: The scanner gives the place and the pattern names of a candidate and never the text of the line, and it does not open secret files: the real-project audit found private keys in its candidates file, and an outside review showed that no masking rule catches every secret.

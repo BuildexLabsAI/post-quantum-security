@@ -1,0 +1,10 @@
+# Settings for osv-scanner, a scanner for known vulnerable package versions. It reads
+# this file only for the lockfiles in this folder; the rest of the repository is
+# scanned as usual.
+#
+# This folder is test data. The repository's tests read these files as text, and
+# nothing installs or runs them, so osv-scanner skips the packages listed here.
+[[PackageOverrides]]
+ecosystem = "PyPI"
+ignore = true
+reason = "test data: nothing installs or runs these packages"

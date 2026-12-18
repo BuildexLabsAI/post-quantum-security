@@ -27,7 +27,7 @@ The rows are the five tiers of the audit, from the most urgent work to no change
 
 ## See it in action
 
-The demo app is an invented patient portal in `tests/fixtures/vulnerable-demo-app/`. It has 19 files, with 10 planted problems and 6 correct uses of cryptography. The answer key and the pass rule are in `tests/expected/demo-app.json`. Both existed before the first run.
+The demo app is an invented patient portal in `tests/fixtures/vulnerable-demo-app/`. It has 20 files, with 10 planted problems and 6 correct uses of cryptography. The answer key and the pass rule are in `tests/expected/demo-app.json`. Both existed before the first run.
 
 Three new agents, each with the skill, audited a copy of the demo app on 4 December 2026. All three used the model `claude-fable-5-2`. They ran one after the other, with fixes to the skill between the runs. No agent saw the answer key. Each run found all 10 planted problems at the correct file and line. Each run put each problem in the tier of the answer key and gave it a step in the plan. No run reported a finding at a place that does not exist, or on a correct use.
 
